@@ -22,6 +22,8 @@ QGIS 4 / Qt 6 builds: Docker image built from ../../tools/qgis4-dev/Dockerfile (
 Important: QGIS 4.4 headers require C++20, which the book now uses for all code (DEC-09).
 New-edition Chapters 10 and 12 (manuscript/ka/chapters/, code in ../../examples/): built and run on both targets on 2026-11-29
 with ../../tools/verify/run.sh; logs in ../../reports/logs/. These rows (EX-10-01 … EX-12-05) now refer to the new-edition files.
+The English edition prints the same code with translated comments (../../examples/en/); those copies were built and run too,
+with identical results.
 -->
 
 | ID | Example / მაგალითი | Topic / თემა | Ch. | Source file | Dependencies | Target | 3.44 / Qt 5 | 4.x / Qt 6 | Status |
