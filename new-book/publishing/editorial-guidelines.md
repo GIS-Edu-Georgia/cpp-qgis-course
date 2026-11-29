@@ -33,6 +33,8 @@ Applies to both editions. Status: **DRAFT** — terminology choices marked † n
 ## 4. Code, identifiers and examples
 
 - Identifiers, file names, commands and output are never translated or transliterated.
+- Code **comments** are translated: the English edition prints the copies in `examples/en/`, generated from the
+  Georgian `examples/` by `tools/verify/make_en_examples.py` (only comments may differ). Both sets are built and run.
 - Every complete example carries a file label (```` ```cpp main.cpp ````) and an ID in
   `manuscript/shared/code-examples.md` (`EX-<chapter>-<nn>`).
 - Expected output is shown in a separate `output` block and must match a real run.

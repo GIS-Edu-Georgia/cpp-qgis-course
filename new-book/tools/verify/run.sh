@@ -4,7 +4,7 @@
 # Host (QGIS 3.44):  tools/verify/run.sh 5 ../data
 # QGIS 4.x:          docker run --rm -v "$PWD/..":/repo -w /repo/new-book cpp-qgis-course/qgis4-dev:4.4.0 tools/verify/run.sh 6 /repo/data
 set -u
-QT=$1; DATA=$(cd "$2" && pwd); EX=$(pwd)/examples; V=$(pwd)/tools/verify
+QT=$1; DATA=$(cd "$2" && pwd); EX=${EXAMPLES:-$(pwd)/examples}; V=$(pwd)/tools/verify   # EXAMPLES=examples/en for the English copies
 OUT=$(mktemp -d); export QT_QPA_PLATFORM=offscreen LANG=C.UTF-8
 export DISPLAY=${DISPLAY:-:99}   # QGIS 4 refuses to start without DISPLAY/WAYLAND_DISPLAY, even offscreen
 QTPC=Qt${QT}Core

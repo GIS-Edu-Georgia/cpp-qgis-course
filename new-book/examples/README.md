@@ -20,4 +20,6 @@
 
 ეკრანის გარეშე (მაგ. SSH-ით): `QT_QPA_PLATFORM=offscreen ./build/district_area`
 
+ინგლისური გამოცემის ასლები (კომენტარები ინგლისურად): `en/`, იქმნება `../tools/verify/make_en_examples.py`-ით.
+
 შემოწმება ორივე ვერსიაზე: `../tools/verify/run.sh` (შედეგები: `../reports/logs/`).

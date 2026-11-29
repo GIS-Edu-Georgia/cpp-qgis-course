@@ -44,7 +44,7 @@ new-book/
 │   │   ├── back-matter.md          conclusion … colophon
 │   │   └── back-cover.md           back-cover text
 │   ├── en/                         English edition (full equivalent of ka/, not a summary)
-│   │   └── (same four files)
+│   │   └── (same files, including chapters/)
 │   └── shared/                     language-neutral data, maintained ONCE, included by both editions
 │       ├── api-index.md            QGIS / Qt C++ API index
 │       ├── code-examples.md        code example index with verification status
@@ -55,7 +55,8 @@ new-book/
 │   ├── editorial-guidelines.md     style, terminology, typography, note/warning conventions
 │   ├── compatibility-policy.md     mandatory QGIS 3.44 LTR / QGIS 4 (Qt 5 / Qt 6) rules for all code
 │   └── bibliography.md             canonical bibliography (included by both editions)
-├── examples/                       code of the new-edition chapters (ch10/, ch12-district-area/, ch12-plugin/)
+├── examples/                       code of the new-edition chapters (ch10/, ch12-district-area/, ch12-plugin/);
+│                                   en/ = the same code with English comments (generated)
 ├── assets/
 │   ├── cover/                      cover artwork (not yet produced)
 │   └── qr/                         QR code (generated only after the final URL is confirmed)
@@ -67,7 +68,7 @@ new-book/
     └── logs/                       raw output of verification runs
 └── tools/
     ├── qgis4-dev/Dockerfile        C++ build environment for the QGIS 4 / Qt 6 target
-    └── verify/                     build-and-run checks for Chapters 10 and 12 (both targets)
+    └── verify/                     build-and-run checks for Chapters 10 and 12 (both targets), EN code generator
 ```
 
 ## 3. Single-source rules (no manually duplicated content)
@@ -109,7 +110,7 @@ post-processed with pypdf). The new edition has **no build pipeline yet**. Plann
 | M1 | Front matter and back matter drafted in KA and EN | **Done (draft)** — this delivery |
 | M2 | Author answers blocking items in `author-input-required.md` (A, B, E) | **Partly done** — title, author, edition, targets, formats answered (2026-11-28) |
 | M2a | QGIS 4 / Qt 6 build environment set up (D-12) | **Done** — `tools/qgis4-dev/Dockerfile` (QGIS 4.4.0, Qt 6.10.2), 2026-11-28 |
-| M3 | Body chapters migrated / revised for the new edition (KA), then translated (EN) | **Started** — Ch. 10 and 12 (KA) rewritten and their code verified on both targets, 2026-11-29; other chapters and EN not started |
+| M3 | Body chapters migrated / revised for the new edition (KA), then translated (EN) | **Started** — Ch. 10 and 12 rewritten (KA) and translated (EN), code verified on both targets, 2026-11-29; other chapters not started |
 | M4 | Build pipeline for bilingual A4 PDF + website | Not started |
 | M5 | Indexes regenerated with page numbers from final layout | Blocked by M3, M4 |
 | M6 | Print edition: trim size, cover, ISBN, QR code | Blocked by M2 |
