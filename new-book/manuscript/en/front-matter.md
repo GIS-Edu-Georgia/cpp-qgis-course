@@ -19,17 +19,18 @@ note: "{{meta.*}} values are substituted from publishing/metadata.yml; [AUTHOR I
 
 # {{meta.title.en}} {#title-page .unnumbered .page-title}
 
+<!-- Subtitle: not yet chosen by the author (A-02). While subtitle is null in metadata.yml, this line is not printed. -->
 ## {{meta.subtitle.en}}
 
-[AUTHOR INPUT: author name as it should be printed — A-03]
+{{meta.author.name_en}}
 
-[AUTHOR INPUT: edition — A-08]
+{{meta.edition.en}}
 
 [AUTHOR INPUT: publisher — E-02]
 
-[AUTHOR INPUT: place — E-03] · [AUTHOR INPUT: year of publication — A-04]
+[AUTHOR INPUT: place — E-03] · [AUTHOR INPUT: year of publication; planned for 2027, not final — A-04]
 
-<!-- The working title and subtitle await the author's approval (A-01, A-02). -->
+<!-- The title is the author-confirmed working title (DEC-01). No subtitle has been chosen (A-02). -->
 
 <!-- ============================================================ -->
 <!-- 3. Copyright and publication information                     -->
@@ -37,19 +38,20 @@ note: "{{meta.*}} values are substituted from publishing/metadata.yml; [AUTHOR I
 
 # Copyright and Publication Information {#copyright .unnumbered .page-copyright}
 
-**{{meta.title.en}}: {{meta.subtitle.en}}**
+**{{meta.title.en}}**
 
-© [AUTHOR INPUT: year of publication — A-04] [AUTHOR INPUT: copyright owner — A-05]. All rights reserved, except for uses permitted by the license stated below.
+© [AUTHOR INPUT: year of publication; planned for 2027 — A-04] [AUTHOR INPUT: copyright owner — A-05]. All rights reserved, except for uses permitted by the license stated below.
 
 | | |
 |---|---|
-| Edition | [AUTHOR INPUT: edition — A-08] |
+| Author | {{meta.author.name_en}} |
+| Edition | {{meta.edition.en}} |
 | Publisher | [AUTHOR INPUT: publisher — E-02] |
 | Place of publication | [AUTHOR INPUT: place — E-03] |
 | ISBN-10 | [AUTHOR INPUT: ISBN-10 — E-01] |
 | ISBN-13 | [AUTHOR INPUT: ISBN-13 — E-01] |
-| License of the text | [AUTHOR INPUT: license — A-06] |
-| License of the code examples | [AUTHOR INPUT: license — A-06] |
+| License of the text | [AUTHOR INPUT: license not yet chosen — A-06] |
+| License of the code examples | [AUTHOR INPUT: license not yet chosen; may differ from the text license — A-06] |
 | Contact | [AUTHOR INPUT: contact address — B-07] |
 | Companion website | {{meta.website.final_url}} |
 
@@ -99,7 +101,9 @@ Verification was performed by actual execution, not by assumption. [AUTHOR INPUT
 - On 28 November 2026, on Linux Mint 22.3 (GCC 13.3.0, C++17, CMake 3.28.3, QGIS 3.44.16, Qt 5.15.13), the 19 self-contained examples of Chapters 02–09 were compiled and run; the output of all 19 matched the output printed in the book.
 - In the same environment, the Chapter 12 project was built and run; its output (`Features: 12`, `Planar sum: 0.696446`, `Ellipsoidal sum: 6391.6 km2`) matched the book.
 - The examples of Chapter 01, the multi-file example of Chapter 03 and the Qt examples of Chapter 10 were also checked.
-- **Not verified:** the C++ plugin skeleton of Chapter 12 (building it requires a complete QGIS source tree), and any example on Windows/MSVC, macOS or QGIS 4 / Qt 6.
+- **Not verified:** the C++ plugin skeleton of Chapter 12 (building it requires a complete QGIS source tree), and any example on Windows/MSVC or macOS.
+- On the same day, the Qt examples of Chapter 10 and the Chapter 12 project were built and run in a Docker container (Ubuntu 26.04.1, QGIS 4.4.0, Qt 6.10.2, GCC 15.2.0, CMake 4.2.3); the output matched the book. On QGIS 4.4 the Chapter 12 project built only with the C++20 standard, because the QGIS 4.4 headers do not compile as C++17. QGIS 4.0 itself was not tested.
+- On 29 November 2026, all examples of Chapters 01–10 were also compiled as C++20 (the standard chosen for the book) with GCC 13.3.0 (QGIS 3.44 / Qt 5) and GCC 15.2.0 (QGIS 4.4 / Qt 6); their output matched the book.
 
 The status of each example is given in the Code Example Index. The book does not claim that every example has been tested in every environment.
 
@@ -237,40 +241,59 @@ The book does not require prior knowledge of C++, a university degree in compute
 
 The QGIS C++ API changes from version to version, so whether the book's code applies depends on the specific environment. The following are given separately: the **official target version** (the author's decision), the **documentation baseline** against which API signatures were checked, and the **environment in which the examples were actually verified**.
 
-## Official target version
+## Target versions
 
-| Component | Version |
-|---|---|
-| QGIS | [TO VERIFY: officially selected version — D-01] |
-| Qt | [TO VERIFY: depends on the selected QGIS version (QGIS 3.x — Qt 5; QGIS 4 — Qt 6) — D-01] |
-| C++ standard | C++17 |
+The book targets two versions at the same time (the author's decision):
+
+| Target | Qt | C++ standard | API documentation |
+|---|---|---|---|
+| QGIS 3.44 LTR | Qt 5 | C++20 | https://api.qgis.org/api/3.44/ |
+| QGIS 4.0 [TO VERIFY: 4.0 only, or the whole 4.x series — D-11] | Qt 6 | C++20 | https://api.qgis.org/api/ |
+
+QGIS 3.44 uses Qt 5; QGIS 4 uses Qt 6. Code or a CMake file written for Qt 5 does not automatically work with Qt 6. Each example therefore states which version it targets and in which environment it was verified. Where the versions differ (API, includes, CMake), the difference is explained briefly. Where one piece of code works on both, this is stated explicitly.
+
+All code in the book is compiled as **C++20**. The QGIS 4 headers require it (with C++17 they do not compile), and it works with QGIS 3.44 as well, so one setting serves both versions. The language features taught in Chapters 02–09 are mostly C++11–C++17 features, which remain valid in C++20.
+
+Chapters 01–09 use only the C++ standard library and do not depend on the QGIS or Qt version.
 
 ## Documentation baseline
 
-API signatures were checked against the **4.3.0-Master** (Qt 6) documentation on `api.qgis.org`. Some signatures may differ in QGIS 3.x; in that case, select the appropriate version on the documentation page.
+API signatures in the first manuscript were checked against the **4.3.0-Master** (Qt 6) documentation on `api.qgis.org`. In the new edition, signatures will be checked against the documentation of both target versions. [TO VERIFY: this check has not been done yet — D-04]
 
 ## Verified environment
 
-The environment below was taken from automatically generated records (CMake cache, `qgsconfig.h`, package manager), not from assumptions:
+For the QGIS 3.44 / Qt 5 target. The environment below was taken from automatically generated records (CMake cache, `qgsconfig.h`, package manager), not from assumptions:
 
 | Component | Version / value |
 |---|---|
 | Operating system | Linux Mint 22.3 (Zena), x86_64 |
 | QGIS | 3.44.16 (Solothurn), system packages (`libqgis-dev`) |
 | Qt | 5.15.13 |
-| C++ standard | C++17 (`-std=c++17`, CMake `CMAKE_CXX_STANDARD 17`) |
+| C++ standard | C++20 (`-std=c++20`); first check on 2026-11-28 with C++17 |
 | Compiler | GCC (g++) 13.3.0 |
 | CMake | 3.28.3 (generator: Unix Makefiles) |
+| Date of verification | 2026-11-28 (C++17), 2026-11-29 (C++20) |
+
+For the QGIS 4 / Qt 6 target (Docker container, `new-book/tools/qgis4-dev/Dockerfile`):
+
+| Component | Version / value |
+|---|---|
+| Operating system | Ubuntu 26.04.1 LTS (container; host: Linux Mint 22.3) |
+| QGIS | 4.4.0 (Auckland), package `libqgis-dev` (qgis.org) |
+| Qt | 6.10.2 |
+| C++ standard | C++20 (the QGIS 4.4 headers do not compile as C++17) |
+| Compiler | GCC (g++) 15.2.0 |
+| CMake | 4.2.3 |
 | Date of verification | 2026-11-28 |
 
 ## Dependencies
 
 | Chapters | Required components |
 |---|---|
-| 01–09 | Only a compiler supporting C++17 (GCC, Clang or MSVC) |
+| 01–09 | Only a compiler supporting C++20 (verified: GCC 13.3.0 and 15.2.0) |
 | 10 | Qt Core module (QGIS not required) |
 | 11 | A web browser for `api.qgis.org` |
-| 12, stage 1 | CMake ≥ 3.16, QGIS development packages (`qgis_core`), Qt Core, Gui, Xml and Widgets modules |
+| 12, stage 1 | CMake ≥ 3.16, a C++20 compiler, QGIS development packages (`qgis_core`), Qt Core, Gui, Xml and Widgets modules |
 | 12, stages 2–3 | The QGIS source code and its complete build dependencies (GDAL, GEOS, PROJ and others; see QGIS `INSTALL.md`), Ninja (recommended) |
 
 On Ubuntu/Debian/Linux Mint, the stage-1 dependencies are installed with:
@@ -286,7 +309,7 @@ sudo apt install build-essential cmake libqgis-dev qtbase5-dev
 | Linux (Ubuntu / Debian / Linux Mint), GCC | **Verified** (see above) |
 | Windows, MSVC (`cl.exe`) / OSGeo4W | Instructions included in the book; **not verified** for this edition — D-02 |
 | macOS | **Not verified**; support is for the author to decide — D-02 |
-| QGIS 4 / Qt 6 | Replacing `Qt5` with `Qt6` in CMake is described; build **not verified** — D-03 |
+| QGIS 4 / Qt 6 (target version) | Chapter 10 and the Chapter 12 program **verified** on QGIS 4.4.0 (C++20); plugin **not verified**; QGIS 4.0 **not verified** — D-11, D-15 |
 | QGIS installed via Flatpak | **Not usable** for C++ builds (headers and libraries are sandboxed); system packages must be installed in addition |
 
 Any text editor and a terminal are sufficient as a development environment. [AUTHOR INPUT: recommended IDE, if the author wishes to name one — D-05]

@@ -53,4 +53,6 @@ The book provides a foundation, not complete professional mastery. It does not a
 
 [AUTHOR INPUT: optional — a specific example from teaching practice that led to the idea for the book — C-10]
 
-[AUTHOR INPUT: signature: author's name, place, date — A-03, A-04]
+{{meta.author.name_en}}
+
+[AUTHOR INPUT: place and date — E-03, A-04]

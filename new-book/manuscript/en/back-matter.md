@@ -218,7 +218,7 @@ The text and code of the book continue to be checked after publication. Errors f
 
 <!-- Biography template. No facts have been invented; everything must be supplied by the author — B-01…B-05, B-07. -->
 
-**[AUTHOR INPUT: full name — A-03]** is [AUTHOR INPUT: professional role / position — B-03].
+**{{meta.author.name_en}}** is [AUTHOR INPUT: professional role / position — B-03].
 
 [AUTHOR INPUT: academic background — degree, field, institution — B-02]
 
@@ -268,9 +268,9 @@ The book has a companion website that brings together material that can be updat
 
 | | |
 |---|---|
-| Edition | [AUTHOR INPUT: edition — A-08] |
+| Edition | {{meta.edition.en}} |
 | Build date | [inserted by the build system] |
-| Print format | [TBD — recommended 7.5 × 9.25 in (190.5 × 235 mm) — A-07] |
+| Print format | [TBD — working proposal: 8 × 10 in (203.2 × 254 mm); not final until the printer's specifications are confirmed — A-07, E-04] |
 | Digital format | A4 PDF |
 | Body typeface | [TBD — C-08] |
 | Georgian typeface | [TBD — C-08] |
