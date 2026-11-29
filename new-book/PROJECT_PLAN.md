@@ -1,14 +1,27 @@
-# Project Plan — QGIS C++ Programming (new edition)
+# Project Plan — Extending QGIS with C++ (new book)
 
-Working title (pending author approval, see `reports/author-input-required.md`, item A-01):
+Author-confirmed details (2026-11-28; full list in `reports/decisions.md`):
 
-- **EN:** *QGIS C++ Programming — From PyQGIS to the QGIS Core*
-- **KA:** *QGIS-ის C++ პროგრამირება — PyQGIS-იდან QGIS-ის ბირთვამდე*
+| | Georgian | English |
+|---|---|---|
+| Working title | *QGIS-ის გაფართოებული შესაძლებლობები C++-ით* | *Extending QGIS with C++* |
+| Subtitle | not chosen (A-02) | not chosen (A-02) |
+| Author | გიორგი კაპანაძე | Giorgi Kapanadze |
+| Edition | პირველი გამოცემა | First Edition |
+| Planned publication year | 2027 (planned, not guaranteed) | 2027 (planned, not guaranteed) |
+| Target versions | QGIS 3.44 LTR (Qt 5) და QGIS 4.0 (Qt 6) | QGIS 3.44 LTR (Qt 5) and QGIS 4.0 (Qt 6) |
+| C++ standard | C++20 | C++20 |
+| Digital format | A4 PDF | A4 PDF |
+| Print trim | 8 × 10 ინჩი, სამუშაო წინადადება | 8 × 10 in, working proposal |
+
+Still unresolved by the author's instruction: license (text and code may differ), ISBN, publisher, copyright owner,
+contact, print company, final URL. **No print-ready files** until the printer's specifications are confirmed.
 
 ## 1. Scope of this directory
 
 `new-book/` contains the new, bilingual (Georgian / English) edition of the book.
 It is developed **alongside** the existing book in the same repository and does not modify it.
+The author designates it as the **First Edition**; the existing Georgian book is treated as a predecessor work.
 
 | Area | Location | Status |
 |---|---|---|
@@ -39,14 +52,18 @@ new-book/
 │   ├── metadata.yml                single source of truth for title, author, ISBN, edition, versions
 │   ├── print-specifications.md     digital (A4) and print (trim size) specifications
 │   ├── editorial-guidelines.md     style, terminology, typography, note/warning conventions
+│   ├── compatibility-policy.md     mandatory QGIS 3.44 LTR / QGIS 4 (Qt 5 / Qt 6) rules for all code
 │   └── bibliography.md             canonical bibliography (included by both editions)
 ├── assets/
 │   ├── cover/                      cover artwork (not yet produced)
 │   └── qr/                         QR code (generated only after the final URL is confirmed)
 └── reports/
     ├── content-status.md           status of every front/back-matter section, per language
-    ├── author-input-required.md    every open question for the author, categorised A–E
+    ├── author-input-required.md    every open question for the author, categorized A–E
+    ├── decisions.md                log of decisions the author has confirmed
     └── technical-verification.md   what was checked, how, with what result
+└── tools/
+    └── qgis4-dev/Dockerfile        C++ build environment for the QGIS 4 / Qt 6 target
 ```
 
 ## 3. Single-source rules (no manually duplicated content)
@@ -61,25 +78,34 @@ new-book/
    language. Translation is not duplication; the two files must be kept semantically equivalent.
    Any change to one language requires the same change in the other (see `publishing/editorial-guidelines.md` §6).
 
-## 4. Build (to be implemented)
+## 4. Code compatibility (mandatory)
+
+Every example, script, plugin skeleton, template, CMake file, build or IDE instruction is written and checked for
+**both** target versions, as `publishing/compatibility-policy.md` requires: QGIS 3.44 LTR with Qt 5, and QGIS 4.0 with Qt 6.
+Status labels: VERIFIED / PARTIALLY VERIFIED / NOT VERIFIED / VERSION-SPECIFIC. When a compatibility decision is needed,
+the question goes to `reports/author-input-required.md` (section D, with a recommendation) and the author is notified.
+Compile standard: **C++20** for all code (DEC-09; QGIS 4.4 headers require it). Open now: D-11, D-13, D-14, D-15.
+
+## 5. Build (to be implemented)
 
 The existing book is built by `../build.mjs` (markdown-it → HTML → headless Chrome via playwright-core → PDF,
 post-processed with pypdf). The new edition has **no build pipeline yet**. Planned:
 
 1. Resolve `{{meta.*}}` placeholders from `metadata.yml`.
 2. Resolve `<!-- include: … -->` markers.
-3. Render per language: A4 digital PDF (clickable TOC, internal links, PDF bookmarks), print PDF (trim size TBD),
+3. Render per language: A4 digital PDF (clickable TOC, internal links, PDF bookmarks), print PDF (8 × 10 in working proposal; not before printer specs are confirmed),
    website pages.
 4. The pipeline choice (reuse/extend `build.mjs` vs. a new tool) is an open decision — `author-input-required.md`, C-07.
 
-## 5. Milestones
+## 6. Milestones
 
 | # | Milestone | State |
 |---|---|---|
 | M1 | Front matter and back matter drafted in KA and EN | **Done (draft)** — this delivery |
-| M2 | Author answers blocking items in `author-input-required.md` (A, B, E) | Waiting for author |
+| M2 | Author answers blocking items in `author-input-required.md` (A, B, E) | **Partly done** — title, author, edition, targets, formats answered (2026-11-28) |
+| M2a | QGIS 4 / Qt 6 build environment set up (D-12) | **Done** — `tools/qgis4-dev/Dockerfile` (QGIS 4.4.0, Qt 6.10.2), 2026-11-28 |
 | M3 | Body chapters migrated / revised for the new edition (KA), then translated (EN) | Not started |
 | M4 | Build pipeline for bilingual A4 PDF + website | Not started |
 | M5 | Indexes regenerated with page numbers from final layout | Blocked by M3, M4 |
 | M6 | Print edition: trim size, cover, ISBN, QR code | Blocked by M2 |
-| M7 | Final technical verification on the officially selected QGIS version | Blocked by D-01 |
+| M7 | Final technical verification on **both** targets (QGIS 3.44 LTR and QGIS 4.x) | Blocked by D-11, D-12 |

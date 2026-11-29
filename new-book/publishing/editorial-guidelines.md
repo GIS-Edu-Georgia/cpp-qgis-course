@@ -39,6 +39,9 @@ Applies to both editions. Status: **DRAFT** — terminology choices marked † n
 - Line length in code blocks: ≤ 80 characters (fits both print sizes evaluated in `print-specifications.md`).
 - C++ style in examples follows QGIS conventions where they are taught (member prefix `m`, `Qgs` prefix,
   `nullptr`, `override`), otherwise C++ Core Guidelines.
+- **Two target versions.** Every Qt/QGIS example, CMake file and build or IDE instruction follows
+  `publishing/compatibility-policy.md`. All code is compiled as **C++20** (DEC-09). It states the targets (QGIS 3.44 LTR / Qt 5, QGIS 4 / Qt 6) and the C++ standard,
+  and briefly explains any difference between the versions. It never claims both versions without a build on both.
 
 ## 5. Callout boxes
 
@@ -84,5 +87,5 @@ Preferred Georgian forms used in this draft. Most are taken from the existing bo
 | signal / slot | სიგნალი / სლოტი (signal / slot) | existing book keeps Latin "signal/slot" in text † |
 | plugin | პლაგინი (მოდული) | |
 | header file | header ფაილი (სათაური ფაილი) | † |
-| core (QGIS core) | ბირთვი | subtitle uses „ბირთვამდე“; existing book used „QGIS Core-მდე“ † |
+| core (QGIS core) | ბირთვი | existing book used „QGIS Core-მდე“; no subtitle chosen yet (A-02) † |
 | planar / ellipsoidal area | გეგმური / ელიფსოიდური ფართობი | |

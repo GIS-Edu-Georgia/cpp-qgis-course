@@ -2,11 +2,14 @@
 
 Status: **DRAFT.** Nothing printer-specific is final until the print provider is chosen (`reports/author-input-required.md`, E-04).
 
+Author decisions (2026-11-28, `reports/decisions.md`): digital PDF **A4** (DEC-05); print trim **8 × 10 in** as a **working proposal** (DEC-06).
+**No print-ready files are produced until the printer's specifications are confirmed.**
+
 ## 1. Digital edition (both languages)
 
 | Requirement | Specification | Notes |
 |---|---|---|
-| Page size | ISO A4, 210 × 297 mm | Screen reading and office printing |
+| Page size | ISO A4, 210 × 297 mm — **author confirmed** | Screen reading and office printing |
 | Margins | top 22 mm · bottom 22 mm · inner 25 mm · outer 20 mm (proposal) | Symmetric layout is acceptable for screen-only PDF |
 | Table of contents | Clickable; chapter + level-2 headings | Same entries also as PDF bookmarks (outline) |
 | Internal links | Cross-references ("see Chapter 08"), index entries, glossary terms, code-example IDs | Must resolve to anchors, not page numbers typed by hand |
@@ -47,7 +50,9 @@ Status: **DRAFT.** Nothing printer-specific is final until the print provider is
 | Handling, cost | Lighter, cheaper per copy, easy to hold open next to a keyboard | Heavier; typically higher unit and shipping cost |
 | Availability at print-on-demand providers | Widely offered | Widely offered |
 
-**Recommendation: 7.5 × 9.25 in.** The code examples in this book are short (typically under 60 lines,
+**Author decision (DEC-06): 8 × 10 in, as a working proposal.** The comparison above and the earlier recommendation below are kept for reference only; the earlier recommendation is superseded.
+
+*Earlier recommendation (superseded):* 7.5 × 9.25 in. The code examples in this book are short (typically under 60 lines,
 under 80 characters wide), so the extra width of 8 × 10 in brings little benefit, while the smaller format
 is the established size for programming books and is cheaper to produce. Choose 8 × 10 in only if the new
 edition adds many full-width architecture diagrams or wide tables. Final approval: A-07.
@@ -56,7 +61,7 @@ edition adds many full-width architecture diagrams or wide tables. Final approva
 
 | Parameter | Value | Depends on |
 |---|---|---|
-| Final trim size | `[TBD — recommended 7.5 × 9.25 in]` | A-07 |
+| Final trim size | `[Working proposal: 8 × 10 in (203.2 × 254 mm) — not final]` | A-07, E-04 |
 | Interior color | `[TBD: black & white / color]` | E-04, budget; syntax highlighting must remain legible in grayscale |
 | Paper | `[TBD]` | E-04 |
 | Binding | `[TBD: perfect bound / hardcover]` | E-04 |
