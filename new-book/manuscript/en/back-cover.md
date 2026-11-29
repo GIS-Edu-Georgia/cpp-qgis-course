@@ -21,7 +21,7 @@ This book grew out of university teaching practice. In the author's observation,
 - the part of Qt needed to read QGIS code: `QString`, `QVariant`, `QObject`, signals and slots;
 - reading the QGIS C++ API documentation independently;
 - a stand-alone program based on `qgis_core`, CMake, and the structure of a C++ plugin;
-- the differences between the two target versions, QGIS 3.44 LTR (Qt 5) and QGIS 4.0 (Qt 6).
+- the differences between the two target versions, QGIS 3.44 LTR (Qt 5) and QGIS 4.x (Qt 6).
 
 **Outcome:** readers will be able to read C++ code and the QGIS API documentation, build a simple program based on `qgis_core`, and continue learning independently through the official documentation and the source code.
 

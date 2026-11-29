@@ -9,7 +9,7 @@ Author-confirmed details (2026-11-28; full list in `reports/decisions.md`):
 | Author | გიორგი კაპანაძე | Giorgi Kapanadze |
 | Edition | პირველი გამოცემა | First Edition |
 | Planned publication year | 2027 (planned, not guaranteed) | 2027 (planned, not guaranteed) |
-| Target versions | QGIS 3.44 LTR (Qt 5) და QGIS 4.0 (Qt 6) | QGIS 3.44 LTR (Qt 5) and QGIS 4.0 (Qt 6) |
+| Target versions | QGIS 3.44 LTR (Qt 5) და QGIS 4.x (Qt 6) | QGIS 3.44 LTR (Qt 5) and QGIS 4.x (Qt 6) |
 | C++ standard | C++20 | C++20 |
 | Digital format | A4 PDF | A4 PDF |
 | Print trim | 8 × 10 ინჩი, სამუშაო წინადადება | 8 × 10 in, working proposal |
@@ -81,10 +81,11 @@ new-book/
 ## 4. Code compatibility (mandatory)
 
 Every example, script, plugin skeleton, template, CMake file, build or IDE instruction is written and checked for
-**both** target versions, as `publishing/compatibility-policy.md` requires: QGIS 3.44 LTR with Qt 5, and QGIS 4.0 with Qt 6.
+**both** target versions, as `publishing/compatibility-policy.md` requires: QGIS 3.44 LTR with Qt 5, and the QGIS 4.x series with Qt 6 (DEC-10).
 Status labels: VERIFIED / PARTIALLY VERIFIED / NOT VERIFIED / VERSION-SPECIFIC. When a compatibility decision is needed,
 the question goes to `reports/author-input-required.md` (section D, with a recommendation) and the author is notified.
-Compile standard: **C++20** for all code (DEC-09; QGIS 4.4 headers require it). Open now: D-11, D-13, D-14, D-15.
+Compile standard: **C++20** for all code (DEC-09; QGIS 4.4 headers require it). Decided 2026-11-29: one CMake file with a `QT_MAJOR` switch (DEC-11), a `QgsVariantUtils::isNull()` box in Chapter 10 (DEC-12),
+and an out-of-tree plugin in Chapter 12 (DEC-13). These are applied when Chapters 10 and 12 are revised (M3).
 
 ## 5. Build (to be implemented)
 
@@ -108,4 +109,4 @@ post-processed with pypdf). The new edition has **no build pipeline yet**. Plann
 | M4 | Build pipeline for bilingual A4 PDF + website | Not started |
 | M5 | Indexes regenerated with page numbers from final layout | Blocked by M3, M4 |
 | M6 | Print edition: trim size, cover, ISBN, QR code | Blocked by M2 |
-| M7 | Final technical verification on **both** targets (QGIS 3.44 LTR and QGIS 4.x) | Blocked by D-11, D-12 |
+| M7 | Final technical verification on **both** targets (QGIS 3.44 LTR and QGIS 4.x) | Blocked by M3 (D-11, D-12 answered) |

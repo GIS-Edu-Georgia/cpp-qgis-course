@@ -17,6 +17,18 @@ Author decisions that are recorded and applied in the project. Open questions ar
 | DEC-08 | Approval to set up a QGIS 4 build environment with Docker (several-GB download) | D-12 | `tools/qgis4-dev/Dockerfile`; `technical-verification.md` §6.4 |
 | DEC-09 | **C++20** is the compile standard for all of the book's code, on both target versions (2026-11-29). Reason: QGIS 4.4 headers do not compile as C++17, and C++20 works on both targets. Adding C++20-specific *teaching* topics is a separate question and has not been decided. | D-16 | `compatibility-policy.md`, `metadata.yml`, technical-environment pages, code index |
 
+## Confirmed by the author (2026-11-29): compatibility questions D-11, D-13, D-14, D-15
+
+The author accepted the four recommendations. The decisions are recorded here; the changes to the chapters themselves
+(Chapters 10 and 12) are made when those chapters are revised for the new edition (milestone M3).
+
+| ID | Decision | Answers | Applied in |
+|---|---|---|---|
+| DEC-10 | The Qt 6 target is the **QGIS 4.x series**, not 4.0 alone. The book writes "QGIS 4.x". Examples are verified on the 4.x release that is current when the manuscript is frozen (today **4.4.0**). Before printing, check again whether 3.44 is still the LTR. Refines DEC-04. | D-11 | `compatibility-policy.md` §1, `metadata.yml`, technical-environment pages, back cover |
+| DEC-11 | **One** `CMakeLists.txt` for both targets, with one switch `-DQT_MAJOR=5` or `-DQT_MAJOR=6` (default **5**, for the LTR), and C++20 (DEC-09). No automatic Qt detection. Replaces EX-12-02 as printed. | D-13 | `compatibility-policy.md` §5, code index (EX-12-02) |
+| DEC-12 | Chapter 10 keeps the pure-Qt `QVariant` example and adds a short box: with QGIS data, use `QgsVariantUtils::isNull()`, which behaves the same on 3.44 and 4.x. | D-14 | `compatibility-policy.md` §5, code index (EX-10-01, EX-10-02) |
+| DEC-13 | The Chapter 12 plugin skeleton becomes an **out-of-tree** plugin built against the installed QGIS development packages (3.44 and 4.x). The in-tree build stays only as a short overview. This changes the structure of Chapter 12. | D-15 | `compatibility-policy.md` §5, code index (EX-12-03 … 05), `PROJECT_PLAN.md` |
+
 ## Explicitly not decided (kept open by the author's instruction)
 
 | Item | Instruction | ID |
@@ -30,4 +42,5 @@ Author decisions that are recorded and applied in the project. Open questions ar
 - The earlier recommendation of a 7.5 × 9.25 in trim size (`print-specifications.md` §2) is superseded by DEC-06. The comparison stays in the file for reference.
 - The earlier recommendation "target 3.44 LTR only, with QGIS 4 notes" (old D-01) is superseded by DEC-04.
 - The C++17 standard used by the first-edition manuscript and its verification script is superseded by DEC-09 (C++20). The C++17 runs stay recorded as history.
+- DEC-04 names "QGIS 4.0"; DEC-10 states that this means the QGIS 4.x series. DEC-04 is kept as written.
 - The earlier proposed title and subtitle (*QGIS C++ Programming — From PyQGIS to the QGIS Core*) are withdrawn.

@@ -248,7 +248,7 @@ The book targets two versions at the same time (the author's decision):
 | Target | Qt | C++ standard | API documentation |
 |---|---|---|---|
 | QGIS 3.44 LTR | Qt 5 | C++20 | https://api.qgis.org/api/3.44/ |
-| QGIS 4.0 [TO VERIFY: 4.0 only, or the whole 4.x series — D-11] | Qt 6 | C++20 | https://api.qgis.org/api/ |
+| QGIS 4.x (verified on 4.4.0) | Qt 6 | C++20 | https://api.qgis.org/api/ |
 
 QGIS 3.44 uses Qt 5; QGIS 4 uses Qt 6. Code or a CMake file written for Qt 5 does not automatically work with Qt 6. Each example therefore states which version it targets and in which environment it was verified. Where the versions differ (API, includes, CMake), the difference is explained briefly. Where one piece of code works on both, this is stated explicitly.
 
@@ -309,7 +309,7 @@ sudo apt install build-essential cmake libqgis-dev qtbase5-dev
 | Linux (Ubuntu / Debian / Linux Mint), GCC | **Verified** (see above) |
 | Windows, MSVC (`cl.exe`) / OSGeo4W | Instructions included in the book; **not verified** for this edition — D-02 |
 | macOS | **Not verified**; support is for the author to decide — D-02 |
-| QGIS 4 / Qt 6 (target version) | Chapter 10 and the Chapter 12 program **verified** on QGIS 4.4.0 (C++20); plugin **not verified**; QGIS 4.0 **not verified** — D-11, D-15 |
+| QGIS 4 / Qt 6 (target version) | Chapter 10 and the Chapter 12 program **verified** on QGIS 4.4.0 (C++20); plugin **not verified**; other 4.x releases **not verified**; the plugin will be rewritten as out-of-tree (DEC-13) |
 | QGIS installed via Flatpak | **Not usable** for C++ builds (headers and libraries are sandboxed); system packages must be installed in addition |
 
 Any text editor and a terminal are sufficient as a development environment. [AUTHOR INPUT: recommended IDE, if the author wishes to name one — D-05]
