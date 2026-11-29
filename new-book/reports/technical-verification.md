@@ -83,7 +83,7 @@ The existing book was left untouched as instructed. These items should be correc
 | F-07 | `content/12-project.md`, plugin section | Text says the mandatory plugin parts come "from `qgisplugin.h`" and lists `QGISEXTERN` among them; in QGIS 3.44 `QGISEXTERN` is defined in `qgis.h` | Clarify the header in the new edition |
 | F-08 | `tools/verify_examples.py` | Covers only chapters 02–09; chapters 01, 03 (multi-file), 10 and 12 are checked manually | Extend the script (Qt/QGIS-aware) for the new edition |
 | F-09 | repository root | `examples/ch12-district-area/build/` is untracked and not in `.gitignore`; no `LICENSE` file | Add `build/` to `.gitignore`; add license after A-06 |
-| F-10 | `content/12-project.md` line 168, `../examples/ch12-district-area/CMakeLists.txt` comment | Both tell the reader that QGIS 4 needs only replacing `Qt5` with `Qt6`. With QGIS 4.4 that is not enough: the QGIS headers also require C++20 (§6.4) | State both changes (Qt 6 and C++20, DEC-09), per D-13 |
+| F-10 | `content/12-project.md` line 168, `../examples/ch12-district-area/CMakeLists.txt` comment | Both tell the reader that QGIS 4 needs only replacing `Qt5` with `Qt6`. With QGIS 4.4 that is not enough: the QGIS headers also require C++20 (§6.4) | State both changes (Qt 6 and C++20, DEC-09) in the one-file template chosen in DEC-11 |
 | F-11 | `content/01-map.md` line 15; `tools/verify_examples.py` (`-std=c++17`, `/std:c++17`); `examples/ch12-district-area/CMakeLists.txt` (`CMAKE_CXX_STANDARD 17`) | All state or use C++17. The book now uses C++20 (DEC-09) | Change to C++20 when the chapters and tools are migrated |
 
 **Note added in the second pass (F-05):** the author's decision DEC-04 (target both 3.44 LTR and 4.0) settles the policy question. The finding stays open for the manuscript: the chapters must still be revised to name both targets consistently.
@@ -108,14 +108,14 @@ The existing book was left untouched as instructed. These items should be correc
 | 23 C++17-only examples (Ch. 01–09) | — (version-independent) | — | VERIFIED (GCC 13.3.0, Linux). Ch. 02–09 also pass with C++20 (§6.4) |
 | EX-10-01, EX-10-02 (Qt Core) | Built and run, output = book (Qt 5.15.13) | Built and run, output = book (Qt 6.10.2) | VERIFIED |
 | EX-12-01 (stand-alone `qgis_core` program) | Built and run, output = book (3.44.16, C++17 and C++20) | Built and run, output = book (4.4.0), **C++20 only** | VERIFIED (same `main.cpp`) |
-| EX-12-02 (CMake, as printed) | Built (CMake 3.28.3) | Cannot be used (Qt5 and C++17 hard-coded) | VERSION-SPECIFIC (Qt 5), pending D-13 (C++20 decided, DEC-09) |
+| EX-12-02 (CMake, as printed) | Built (CMake 3.28.3) | Cannot be used (Qt5 and C++17 hard-coded) | VERSION-SPECIFIC (Qt 5); to be replaced by one `QT_MAJOR` file (DEC-11) with C++20 (DEC-09) |
 | EX-12-03 … 05 (plugin), EX-12-06 (QGIS build) | Not built | Not built | NOT VERIFIED |
 
 ### 6.3 What remains to be tested
 
-1. Whether "QGIS 4.0" means 4.0 itself (D-11). Only **4.4.0** was tested. If 4.0 must be supported, it needs its own run (image tag `qgis/qgis:4.0.x`, if it is still published).
-2. The chosen CMake template on both targets, after D-13; it will use C++20 (DEC-09). A candidate is already tested (§6.4).
-3. The plugin skeleton on both targets, after D-15.
+1. The author decided the Qt 6 target is the 4.x series (DEC-10). Only **4.4.0** was tested. The final run must use the 4.x release that is current when the manuscript is frozen (D-04).
+2. The CMake template (DEC-11: one file, `QT_MAJOR` switch, C++20) once it is written into Chapter 12. A candidate is already tested on both targets (§6.4).
+3. The out-of-tree plugin skeleton (DEC-13) on both targets, once it is written.
 4. API signatures in the chapters against both `api.qgis.org/api/3.44/` and the 4.x documentation (D-04).
 5. Chapter 01, Chapter 03 (multi-file) and Chapter 04 extra examples under C++20 (not run; they were only run under C++17 on the host).
 
@@ -129,7 +129,7 @@ Environment: see §1, row "QGIS 4 build environment". The container ran on the L
 | EX-12-01 with the printed C++17 setting, Qt 6 | `cmake -DQT_MAJOR=6` (shared CMake candidate, C++17) → `cmake --build` | **Build fails.** `qgsselectivemaskingsource.h:126/128` uses defaulted `operator==`/`operator!=`, which the compiler accepts only with `-std=c++20`. The header is pulled in through the QGIS headers the example includes. |
 | EX-12-01 with C++20, Qt 6 | same, `CMAKE_CXX_STANDARD 20` | Built. Warnings come only from QGIS headers (`QVariant::Type` deprecated in `qgsvariantutils.h`, `qgsvectordataprovider.h`). Run with `QT_QPA_PLATFORM=offscreen`: `Features: 12` / `Planar sum: 0.696446 (CRS units^2)` / `Ellipsoidal sum: 6391.6 km2` — **identical to the book**. Qt printed a notice that the container locale is not UTF-8 and switched to C.UTF-8 (environment only). |
 | EX-12-01 with C++20 on QGIS 3.44 (host) | same candidate, `-DQT_MAJOR=5`, C++20, GCC 13.3.0 | Built with 0 warnings. Output identical to the book |
-| Shared CMake candidate (`QT_MAJOR` cache variable, one file) | built on both targets above | Works on both: `-DQT_MAJOR=5` on the host, `-DQT_MAJOR=6` in the container. Not yet in the manuscript (D-13) |
+| Shared CMake candidate (`QT_MAJOR` cache variable, one file) | built on both targets above | Works on both: `-DQT_MAJOR=5` on the host, `-DQT_MAJOR=6` in the container. Chosen by the author (DEC-11); not yet in the manuscript |
 | Chapters 02–09, 19 examples | `tools/verify_examples.py` copy with `-std=c++20`: host (GCC 13.3.0) and container (GCC 15.2.0); also `-std=c++17` in the container | **19/19 OK** in all three runs |
 
 **Main finding:** the book's stated standard, C++17, is **not sufficient for QGIS 4.4**. Code that includes QGIS 4.4 headers must be compiled as C++20. Whether this is also true for QGIS 4.0 was not tested. The author decided on 2026-11-29 to use **C++20 for all code** (DEC-09).

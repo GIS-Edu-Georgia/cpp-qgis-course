@@ -1,6 +1,6 @@
 # Content Status — Front Matter and Back Matter
 
-Last updated: 2026-11-28 (second update: author decisions DEC-01…DEC-07 and the QGIS 3.44 / 4.0 compatibility policy applied).
+Last updated: 2026-11-29 (third update: DEC-08 … DEC-13 recorded; QGIS 3.44 / 4.x compatibility policy).
 Statuses: **COMPLETE** · **DRAFT** · **NEEDS AUTHOR INPUT** · **NEEDS TECHNICAL VERIFICATION** · **NOT STARTED**.
 A section is never COMPLETE while it contains a placeholder or has not been reviewed by the author. Consequently,
 **no section is COMPLETE yet**: every text below is at most a DRAFT awaiting the author's editorial review.
@@ -20,7 +20,7 @@ File paths are relative to `new-book/`. "KA/EN" rows share one status when both 
 | 3.6 | Acknowledgements | KA, EN | `manuscript/{ka,en}/front-matter.md` §6 | NEEDS AUTHOR INPUT | Names and contributions (B-06) |
 | 3.7 | How to use this book | KA, EN | `manuscript/{ka,en}/front-matter.md` §7 | DRAFT | Final chapter list (C-04); diagram list (C-05); final URL (E-07) |
 | 3.8 | Prerequisites | KA, EN | `manuscript/{ka,en}/front-matter.md` §8 | DRAFT | Editorial review only |
-| 3.9 | Technical environment and compatibility | KA, EN | `manuscript/{ka,en}/front-matter.md` §9 | NEEDS TECHNICAL VERIFICATION | Targets stated: QGIS 3.44 LTR / Qt 5 and QGIS 4.0 / Qt 6 (DEC-04). QGIS 4.4 environment added. C++20 for all code (DEC-09). Open: meaning of "4.0" (D-11), Windows/macOS (D-02) |
+| 3.9 | Technical environment and compatibility | KA, EN | `manuscript/{ka,en}/front-matter.md` §9 | NEEDS TECHNICAL VERIFICATION | Targets stated: QGIS 3.44 LTR / Qt 5 and QGIS 4.0 / Qt 6 (DEC-04). QGIS 4.4 environment added. C++20 for all code (DEC-09). Qt 6 target = 4.x series (DEC-10). Open: Windows/macOS (D-02) |
 
 ## Back matter
 
@@ -31,7 +31,7 @@ File paths are relative to `new-book/`. "KA/EN" rows share one status when both 
 | 4.3 | Glossary (33 terms, bilingual) | KA, EN | `manuscript/{ka,en}/back-matter.md` §3 | DRAFT | Terminology approval (C-02); extend with terms from new chapters |
 | 4.4 | Bibliography and references | shared | `publishing/bibliography.md` (included by both) | NEEDS AUTHOR INPUT | Part D (books/papers) empty by design (C-06); two URLs to check manually (D-10) |
 | 4.5 | QGIS C++ API index | shared | `manuscript/shared/api-index.md` | DRAFT | Chapter references from the first-edition manuscript; page numbers after layout (M5); re-scan when chapters change |
-| 4.6 | Code example index (31 entries) | shared | `manuscript/shared/code-examples.md` | NEEDS TECHNICAL VERIFICATION | Relabeled for two targets and rebuilt on QGIS 4.4: 23 VERIFIED (C++17 only, version-independent), 3 VERIFIED on both 3.44 and 4.4; all 26 built as C++20 (DEC-09); 1 VERSION-SPECIFIC (printed Qt 5 / C++17 CMake), 4 NOT VERIFIED (plugin, QGIS build). Open: D-13, D-15; final run on frozen manuscript (D-04) |
+| 4.6 | Code example index (31 entries) | shared | `manuscript/shared/code-examples.md` | NEEDS TECHNICAL VERIFICATION | Relabeled for two targets and rebuilt on QGIS 4.4: 23 VERIFIED (C++17 only, version-independent), 3 VERIFIED on both 3.44 and 4.4; all 26 built as C++20 (DEC-09); 1 VERSION-SPECIFIC (printed Qt 5 / C++17 CMake), 4 NOT VERIFIED (plugin, QGIS build). Decided: DEC-11 (CMake), DEC-12 (NULL box), DEC-13 (out-of-tree plugin), not yet applied to chapters. Open: final run on frozen manuscript (D-04) |
 | 4.7 | Errata and updates | KA, EN + shared log | `manuscript/{ka,en}/back-matter.md` §7, `manuscript/shared/errata.md` | NEEDS AUTHOR INPUT | Contact address (B-07); log intentionally empty |
 | 4.8 | About the author | KA, EN | `manuscript/{ka,en}/back-matter.md` §8 | NEEDS AUTHOR INPUT | Name filled in (DEC-02). Open: B-01 … B-05, B-07 |
 | 4.9 | Companion website and QR code | KA, EN | `manuscript/{ka,en}/back-matter.md` §9 | NEEDS AUTHOR INPUT | Final URL (E-07); QR code **not generated** (by instruction) |

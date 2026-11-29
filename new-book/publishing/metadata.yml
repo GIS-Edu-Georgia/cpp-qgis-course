@@ -75,12 +75,12 @@ technical_environment:                        # see publishing/compatibility-pol
     scope: "compile standard for all code, both targets; QGIS 4.4 headers do not compile as C++17"
     status: "AUTHOR CONFIRMED"
   target_versions:                            # DEC-04 — author confirmed 2026-11-28
-    status: "AUTHOR CONFIRMED (D-11 open: exact meaning of '4.0')"
+    status: "AUTHOR CONFIRMED (DEC-04; DEC-10: the Qt 6 target is the 4.x series)"
     targets:
       - qgis: "3.44 LTR"
         qt_major: 5
         cxx_standard: "C++20"
-      - qgis: "4.0"                           # D-11: the author's wording; meaning (4.0 exactly vs. the 4.x series) to be confirmed
+      - qgis: "4.x"                           # DEC-10 (D-11): the 4.x series; verified on the current 4.x release (4.4.0 on 2026-11-29)
         qt_major: 6
         cxx_standard: "C++20"
   release_facts_checked_2026_11_28:           # qgis.org/resources/roadmap/ (retrieved 2026-11-28)
@@ -114,7 +114,7 @@ technical_environment:                        # see publishing/compatibility-pol
     note: "The host also has QGIS 4.4.0 from Flathub (Qt 6.11.3); it has no C++ headers and is not used for builds."
   documented_but_not_verified:
     - "Windows: MSVC (cl.exe, /std:c++17 in the first-edition script; the book now uses C++20) — supported by ../tools/verify_examples.py, not run"
-    - "QGIS 4.0 itself — only 4.4.0 tested (D-11)"
+    - "QGIS 4.0 … 4.3 — not tested; the book targets the 4.x series and is verified on the current release, 4.4.0 (DEC-10)"
 
 production:                                   # colophon; values recorded only when actually used
   existing_edition_pipeline:
