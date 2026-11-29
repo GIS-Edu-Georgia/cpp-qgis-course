@@ -1,0 +1,26 @@
+== Ubuntu 26.04.1 LTS | g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0 | cmake version 4.2.3 | Qt 6.10.2 | QGIS 4.4.0-Auckland | 2026-11-29
+ch10 variant: 1200000 Tbilisi 41.7151 true [warnings: 0]
+ch10 attrs: Mtkvari 1364 NULL [warnings: 0]
+ch10 nullcheck [warnings: 3]:
+empty   QVariant::isNull: true  QgsVariantUtils::isNull: true
+noDate  QVariant::isNull: false  QgsVariantUtils::isNull: true
+text    QVariant::isNull: false  QgsVariantUtils::isNull: false
+ch12-district-area: built [warnings: 4]
+ch12-plugin: built [warnings: 4]
+wrong QT_MAJOR=5: rejected -> This QGIS (40400) uses Qt 6: run cmake with -DQT_MAJOR=6
+ch12 district_area:
+Features: 12
+Planar sum: 0.696446 (CRS units^2)
+Ellipsoidal sum: 6391.6 km2
+ch12 plugin library check:
+name: Feature Counter
+description: Counts features of the active vector layer
+category: Vector
+version: Version 0.1
+type: 1
+classFactory: object created
+unload: ok
+ch12 plugin inside QGIS (profile QGIS4.ini):
+PLUGIN-TEST: menu action found: &Plugins > &My Tools > Feature Counter
+PLUGIN-TEST: message box: Features: 12
+PLUGIN-TEST: done

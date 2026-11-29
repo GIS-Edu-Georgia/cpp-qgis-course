@@ -101,9 +101,10 @@ Verification was performed by actual execution, not by assumption. [AUTHOR INPUT
 - On 28 November 2026, on Linux Mint 22.3 (GCC 13.3.0, C++17, CMake 3.28.3, QGIS 3.44.16, Qt 5.15.13), the 19 self-contained examples of Chapters 02–09 were compiled and run; the output of all 19 matched the output printed in the book.
 - In the same environment, the Chapter 12 project was built and run; its output (`Features: 12`, `Planar sum: 0.696446`, `Ellipsoidal sum: 6391.6 km2`) matched the book.
 - The examples of Chapter 01, the multi-file example of Chapter 03 and the Qt examples of Chapter 10 were also checked.
-- **Not verified:** the C++ plugin skeleton of Chapter 12 (building it requires a complete QGIS source tree), and any example on Windows/MSVC or macOS.
+- **Not verified:** building QGIS from source (Chapter 12, stage 3, an overview only), and any example on Windows/MSVC or macOS.
 - On the same day, the Qt examples of Chapter 10 and the Chapter 12 project were built and run in a Docker container (Ubuntu 26.04.1, QGIS 4.4.0, Qt 6.10.2, GCC 15.2.0, CMake 4.2.3); the output matched the book. On QGIS 4.4 the Chapter 12 project built only with the C++20 standard, because the QGIS 4.4 headers do not compile as C++17. QGIS 4.0 itself was not tested.
 - On 29 November 2026, all examples of Chapters 01–10 were also compiled as C++20 (the standard chosen for the book) with GCC 13.3.0 (QGIS 3.44 / Qt 5) and GCC 15.2.0 (QGIS 4.4 / Qt 6); their output matched the book.
+- On 29 November 2026 the new-edition Chapters 10 and 12 (including the new NULL example, one CMake file for both versions and the plugin built outside the QGIS source tree) were built and run on QGIS 3.44.16 and QGIS 4.4.0. Both QGIS versions loaded the plugin, and its command showed the correct result (`Features: 12`).
 
 The status of each example is given in the Code Example Index. The book does not claim that every example has been tested in every environment.
 
@@ -293,10 +294,11 @@ For the QGIS 4 / Qt 6 target (Docker container, `new-book/tools/qgis4-dev/Docker
 | 01–09 | Only a compiler supporting C++20 (verified: GCC 13.3.0 and 15.2.0) |
 | 10 | Qt Core module (QGIS not required) |
 | 11 | A web browser for `api.qgis.org` |
-| 12, stage 1 | CMake ≥ 3.16, a C++20 compiler, QGIS development packages (`qgis_core`), Qt Core, Gui, Xml and Widgets modules |
-| 12, stages 2–3 | The QGIS source code and its complete build dependencies (GDAL, GEOS, PROJ and others; see QGIS `INSTALL.md`), Ninja (recommended) |
+| 10, `nullcheck.cpp` | Qt Core module and the QGIS development package (`qgis_core`) |
+| 12, stages 1–2 | CMake ≥ 3.16, a C++20 compiler, QGIS development packages (`qgis_core`; stage 2 also `qgis_gui`), Qt Core, Gui, Xml and Widgets modules |
+| 12, stage 3 | The QGIS source code and its complete build dependencies (GDAL, GEOS, PROJ and others; see QGIS `INSTALL.md`), Ninja (recommended) |
 
-On Ubuntu/Debian/Linux Mint, the stage-1 dependencies are installed with:
+On Ubuntu/Debian/Linux Mint, the stage 1–2 dependencies for QGIS 3.44 are installed with (for QGIS 4.x use `qt6-base-dev` instead of `qtbase5-dev`, from the qgis.org repository):
 
 ```bash
 sudo apt install build-essential cmake libqgis-dev qtbase5-dev
@@ -309,7 +311,7 @@ sudo apt install build-essential cmake libqgis-dev qtbase5-dev
 | Linux (Ubuntu / Debian / Linux Mint), GCC | **Verified** (see above) |
 | Windows, MSVC (`cl.exe`) / OSGeo4W | Instructions included in the book; **not verified** for this edition — D-02 |
 | macOS | **Not verified**; support is for the author to decide — D-02 |
-| QGIS 4 / Qt 6 (target version) | Chapter 10 and the Chapter 12 program **verified** on QGIS 4.4.0 (C++20); plugin **not verified**; other 4.x releases **not verified**; the plugin will be rewritten as out-of-tree (DEC-13) |
+| QGIS 4 / Qt 6 (target version) | Chapter 10, the Chapter 12 program and the plugin **verified** on QGIS 4.4.0 (C++20); other 4.x releases **not verified** |
 | QGIS installed via Flatpak | **Not usable** for C++ builds (headers and libraries are sandboxed); system packages must be installed in addition |
 
 Any text editor and a terminal are sufficient as a development environment. [AUTHOR INPUT: recommended IDE, if the author wishes to name one — D-05]
