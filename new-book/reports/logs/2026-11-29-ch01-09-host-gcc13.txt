@@ -1,0 +1,53 @@
+== manuscript/ka/chapters | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 | -std=c++20
+ran, no output block in the book: 01/main.cpp; warnings: 0
+ok 02/coords.cpp; warnings: 0
+ok 02/division.cpp; warnings: 0
+ok 02/precision.cpp; warnings: 0
+ok 03/area.cpp; warnings: 0
+ok 03/overload.cpp; warnings: 0
+ok 03/units.cpp; warnings: 0
+ok 03/distance.cpp; warnings: 0
+ok 03/parcel_tools.cpp; warnings: 0
+ran, no output block in the book: 03/main.cpp (2 files); warnings: 0
+ok 04/ptr.cpp; warnings: 0
+ok 04/layer_ptr.cpp; warnings: 0
+ok 04/nullptr.cpp; warnings: 0
+compiled (no main) 04/dangling.cpp; warnings: return-local-addr
+ok 05/alias.cpp; warnings: 0
+ok 05/byref.cpp; warnings: 0
+ok 05/perimeter.cpp; warnings: 0
+ok 06/parcel.cpp; warnings: 0
+ok 07/layers.cpp; warnings: 0
+ok 08/unique.cpp; warnings: 0
+ok 08/shared.cpp; warnings: 0
+ok 09/map.cpp; warnings: 0
+ok 09/algo.cpp; warnings: 0
+
+23/23 OK
+
+== manuscript/en/chapters | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 | -std=c++20
+ran, no output block in the book: 01/main.cpp; warnings: 0
+ok 02/coords.cpp; warnings: 0
+ok 02/division.cpp; warnings: 0
+ok 02/precision.cpp; warnings: 0
+ok 03/area.cpp; warnings: 0
+ok 03/overload.cpp; warnings: 0
+ok 03/units.cpp; warnings: 0
+ok 03/distance.cpp; warnings: 0
+ok 03/parcel_tools.cpp; warnings: 0
+ran, no output block in the book: 03/main.cpp (2 files); warnings: 0
+ok 04/ptr.cpp; warnings: 0
+ok 04/layer_ptr.cpp; warnings: 0
+ok 04/nullptr.cpp; warnings: 0
+compiled (no main) 04/dangling.cpp; warnings: return-local-addr
+ok 05/alias.cpp; warnings: 0
+ok 05/byref.cpp; warnings: 0
+ok 05/perimeter.cpp; warnings: 0
+ok 06/parcel.cpp; warnings: 0
+ok 07/layers.cpp; warnings: 0
+ok 08/unique.cpp; warnings: 0
+ok 08/shared.cpp; warnings: 0
+ok 09/map.cpp; warnings: 0
+ok 09/algo.cpp; warnings: 0
+
+23/23 OK (including the language comparison)

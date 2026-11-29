@@ -26,6 +26,27 @@ File paths are relative to `new-book/`. "KA/EN" rows share one status when both 
 
 | # | Chapter | Lang | File | Status | Remaining work |
 |---|---|---|---|---|---|
+| 01 | Introduction — what is programming inside QGIS | KA | `manuscript/ka/chapters/01-map.md` | DRAFT | Updated: versions paragraph (QGIS 3.44 LTR / 4.x, C++20; F-05, F-11), `-std=c++20` / `/std:c++20` build commands, plugin wording. One `[TO VERIFY]` (MSVC with C++20, D-02). Author review |
+| 01 | Introduction — what is programming inside QGIS | EN | `manuscript/en/chapters/01-map.md` | DRAFT | Full translation of the KA draft (2026-11-29), same structure, tables and outputs. Re-sync if the KA text changes |
+| 02 | Types and variables | KA | `manuscript/ka/chapters/02-types.md` | DRAFT | Carried over unchanged (nothing version-specific). Author review |
+| 02 | Types and variables | EN | `manuscript/en/chapters/02-types.md` | DRAFT | Full translation of the KA draft (2026-11-29), same structure, tables and outputs. Re-sync if the KA text changes |
+| 03 | Functions and namespaces | KA | `manuscript/ka/chapters/03-functions.md` | DRAFT | Box-closing bug fixed (F-12); build command now `-std=c++20`. Author review |
+| 03 | Functions and namespaces | EN | `manuscript/en/chapters/03-functions.md` | DRAFT | Full translation of the KA draft (2026-11-29), same structure, tables and outputs. Re-sync if the KA text changes |
+| 04 | Pointers | KA | `manuscript/ka/chapters/04-pointers.md` | DRAFT | Carried over unchanged. Author review |
+| 04 | Pointers | EN | `manuscript/en/chapters/04-pointers.md` | DRAFT | Full translation of the KA draft (2026-11-29), same structure, tables and outputs. Re-sync if the KA text changes |
+| 05 | References and const | KA | `manuscript/ka/chapters/05-references.md` | DRAFT | Carried over unchanged. Author review |
+| 05 | References and const | EN | `manuscript/en/chapters/05-references.md` | DRAFT | Full translation of the KA draft (2026-11-29), same structure, tables and outputs. Re-sync if the KA text changes |
+| 06 | Classes and objects | KA | `manuscript/ka/chapters/06-classes.md` | DRAFT | Carried over unchanged. Author review |
+| 06 | Classes and objects | EN | `manuscript/en/chapters/06-classes.md` | DRAFT | Full translation of the KA draft (2026-11-29), same structure, tables and outputs. Re-sync if the KA text changes |
+| 07 | Inheritance and polymorphism | KA | `manuscript/ka/chapters/07-inheritance.md` | DRAFT | Carried over unchanged. Author review |
+| 07 | Inheritance and polymorphism | EN | `manuscript/en/chapters/07-inheritance.md` | DRAFT | Full translation of the KA draft (2026-11-29), same structure, tables and outputs. Re-sync if the KA text changes |
+| 08 | Memory management and smart pointers | KA | `manuscript/ka/chapters/08-memory.md` | DRAFT | `addMapLayer` parameter position corrected (F-13). Author review |
+| 08 | Memory management and smart pointers | EN | `manuscript/en/chapters/08-memory.md` | DRAFT | Full translation of the KA draft (2026-11-29), same structure, tables and outputs. Re-sync if the KA text changes |
+| 09 | The Standard Template Library | KA | `manuscript/ka/chapters/09-stl.md` | DRAFT | Wording fix: `std::vector<double>` = decimal numbers (F-14). Author review |
+| 09 | The Standard Template Library | EN | `manuscript/en/chapters/09-stl.md` | DRAFT | Full translation of the KA draft (2026-11-29), same structure, tables and outputs. Re-sync if the KA text changes |
+| 11 | Reading the QGIS C++ API documentation | KA | `manuscript/ka/chapters/11-api-docs.md` | DRAFT | Versions section rewritten: signatures checked against the 3.44.16 and 4.4.0 headers; `buffer` difference shown (F-05); `mapLayersByName` parameter name corrected. Author review |
+| 11 | Reading the QGIS C++ API documentation | EN | `manuscript/en/chapters/11-api-docs.md` | DRAFT | Full translation of the KA draft (2026-11-29), same structure, tables and outputs. Re-sync if the KA text changes |
+| — | Chapter 01–09 code | KA, EN | (in the chapter files) | VERIFIED | All 23 labelled examples built and run as C++20 from both languages, GCC 13.3.0 and 15.2.0; English listings differ from Georgian only in comments (`tools/verify/verify_chapters.py`, `reports/logs/2026-11-29-ch01-09-*`) |
 | 10 | Qt: QString, QVariant, signals and slots | KA | `manuscript/ka/chapters/10-qt.md` | DRAFT | Based on the first edition. New: Qt 5/Qt 6 note, section "NULL in Qt 5 and Qt 6" with `nullcheck.cpp` (DEC-12), exercise 4. Code verified on both targets. Author review |
 | 10 | Qt essentials for QGIS | EN | `manuscript/en/chapters/10-qt.md` | DRAFT | Full translation of the KA draft (2026-11-29), same structure and tables; code comments translated (`examples/en/`). Re-sync if the KA text changes during author review |
 | 12 | Capstone: your own tool inside QGIS | KA | `manuscript/ka/chapters/12-project.md` | DRAFT | Rewritten: one CMake file for both versions (DEC-11), out-of-tree plugin with build and QGIS steps (DEC-13), in-tree build as a short overview, findings F-01…F-04, F-07, F-10 applied. Steps 1–2 verified on both targets. One `[TO VERIFY]` (Windows installer, D-02). Author review |

@@ -38,7 +38,7 @@ new-book/
 ├── PROJECT_PLAN.md                 this file
 ├── manuscript/
 │   ├── ka/                         Georgian edition (primary language)
-│   │   ├── chapters/               body chapters of the new edition (10, 12 so far)
+│   │   ├── chapters/               body chapters of the new edition (01–12)
 │   │   ├── front-matter.md         half-title … technical environment
 │   │   ├── preface.md              preface (separate file: highest editorial sensitivity)
 │   │   ├── back-matter.md          conclusion … colophon
@@ -68,7 +68,7 @@ new-book/
     └── logs/                       raw output of verification runs
 └── tools/
     ├── qgis4-dev/Dockerfile        C++ build environment for the QGIS 4 / Qt 6 target
-    └── verify/                     build-and-run checks for Chapters 10 and 12 (both targets), EN code generator
+    └── verify/                     build-and-run checks: all chapters (both targets, both languages), EN code generator
 ```
 
 ## 3. Single-source rules (no manually duplicated content)
@@ -110,7 +110,7 @@ post-processed with pypdf). The new edition has **no build pipeline yet**. Plann
 | M1 | Front matter and back matter drafted in KA and EN | **Done (draft)** — this delivery |
 | M2 | Author answers blocking items in `author-input-required.md` (A, B, E) | **Partly done** — title, author, edition, targets, formats answered (2026-11-28) |
 | M2a | QGIS 4 / Qt 6 build environment set up (D-12) | **Done** — `tools/qgis4-dev/Dockerfile` (QGIS 4.4.0, Qt 6.10.2), 2026-11-28 |
-| M3 | Body chapters migrated / revised for the new edition (KA), then translated (EN) | **Started** — Ch. 10 and 12 rewritten (KA) and translated (EN), code verified on both targets, 2026-11-29; other chapters not started |
+| M3 | Body chapters migrated / revised for the new edition (KA), then translated (EN) | **Draft done** — all 12 chapters revised (KA) and translated (EN), 2026-11-29; code of every chapter verified (Ch. 01–09: GCC 13.3/15.2, C++20; Ch. 10, 12: QGIS 3.44.16 and 4.4.0). Waiting for author review; final chapter list C-04 |
 | M4 | Build pipeline for bilingual A4 PDF + website | Not started |
 | M5 | Indexes regenerated with page numbers from final layout | Blocked by M3, M4 |
 | M6 | Print edition: trim size, cover, ISBN, QR code | Blocked by M2 |

@@ -78,13 +78,16 @@ The existing book was left untouched as instructed. These items should be correc
 | F-02 | `content/12-project.md`, lines 205 and 209 | The run instructions mention `districts.geojson`, but the program reads `data/imereti_sample.gpkg` | Replace with the actual file and working directory **Applied:** new-edition Ch. 12 names `data/imereti_sample.gpkg` and the working directory. |
 | F-03 | `content/12-project.md`, line 168 | Prose begins on the same line as the closing `:::` of the Flatpak warning box; the Qt6 sentence may be swallowed or mis-rendered | Put `:::` on its own line **Applied:** new-edition Ch. 12 closes the box on its own line. |
 | F-04 | `content/12-project.md`, lines 373–374 | Final exercise list numbers item 4 twice | Renumber 4–6 **Applied:** new-edition Ch. 12 exercises numbered 1–7. |
-| F-05 | `content/01-map.md` and `11-api-docs.md` vs. verification | Signatures stated as checked against 4.3.0-Master (Qt6), but the runnable example targets QGIS 3.x / Qt5 and was verified on 3.44.16 | Resolve via D-01 and state one baseline consistently |
+| F-05 | `content/01-map.md` and `11-api-docs.md` vs. verification | Signatures stated as checked against 4.3.0-Master (Qt6), but the runnable example targets QGIS 3.x / Qt5 and was verified on 3.44.16 | Resolve via D-01 and state one baseline consistently **Applied 2026-11-29:** new-edition Ch. 01 and 11 name both targets; Ch. 11 signatures checked against the installed headers of both versions (§6.7). |
 | F-06 | `build.mjs` | Chrome path hard-coded to `C:/Program Files/…`; fonts Sylfaen / Segoe UI / Cascadia Mono are Windows-only, so the PDF cannot be rebuilt identically on Linux | New pipeline (C-07, C-08, D-08) |
 | F-07 | `content/12-project.md`, plugin section | Text says the mandatory plugin parts come "from `qgisplugin.h`" and lists `QGISEXTERN` among them; in QGIS 3.44 `QGISEXTERN` is defined in `qgis.h` | Clarify the header in the new edition **Applied:** new-edition Ch. 12 says `QGISEXTERN` is defined in `qgis.h`; `mytool.cpp` includes it. |
-| F-08 | `tools/verify_examples.py` | Covers only chapters 02–09; chapters 01, 03 (multi-file), 10 and 12 are checked manually | Extend the script (Qt/QGIS-aware) for the new edition |
+| F-08 | `tools/verify_examples.py` | Covers only chapters 02–09; chapters 01, 03 (multi-file), 10 and 12 are checked manually | Extend the script (Qt/QGIS-aware) for the new edition **For the new edition:** replaced by `tools/verify/verify_chapters.py` (Ch. 01–09, incl. multi-file Ch. 03, both languages) and `tools/verify/run.sh` (Ch. 10, 12, both targets). The first-edition script is unchanged. |
 | F-09 | repository root | `examples/ch12-district-area/build/` is untracked and not in `.gitignore`; no `LICENSE` file | Add `build/` to `.gitignore`; add license after A-06 |
 | F-10 | `content/12-project.md` line 168, `../examples/ch12-district-area/CMakeLists.txt` comment | Both tell the reader that QGIS 4 needs only replacing `Qt5` with `Qt6`. With QGIS 4.4 that is not enough: the QGIS headers also require C++20 (§6.4) | State both changes (Qt 6 and C++20, DEC-09) in the one-file template chosen in DEC-11 **Applied:** new-edition Ch. 12 states both changes (Qt 6, C++20) and uses the DEC-11 file. |
-| F-11 | `content/01-map.md` line 15; `tools/verify_examples.py` (`-std=c++17`, `/std:c++17`); `examples/ch12-district-area/CMakeLists.txt` (`CMAKE_CXX_STANDARD 17`) | All state or use C++17. The book now uses C++20 (DEC-09) | Change to C++20 when the chapters and tools are migrated **Partly applied:** Ch. 10 and 12 of the new edition use C++20; `content/01-map.md` (Ch. 1 not yet migrated) and `tools/verify_examples.py` still say C++17. |
+| F-11 | `content/01-map.md` line 15; `tools/verify_examples.py` (`-std=c++17`, `/std:c++17`); `examples/ch12-district-area/CMakeLists.txt` (`CMAKE_CXX_STANDARD 17`) | All state or use C++17. The book now uses C++20 (DEC-09) | Change to C++20 when the chapters and tools are migrated **Partly applied:** Ch. 10 and 12 of the new edition use C++20; `content/01-map.md` (Ch. 1 not yet migrated) and `tools/verify_examples.py` still say C++17. **Update 2026-11-29:** new-edition Ch. 01 now says C++20 and uses `-std=c++20` / `/std:c++20`. Only the first-edition `tools/verify_examples.py` (not used for the new edition) still says C++17. |
+| F-12 | `content/03-functions.md` line 158 | Prose begins on the same line as the closing `:::` of the "only for flat coordinates" box (same kind of bug as F-03) | **Applied in the new edition:** `:::` on its own line |
+| F-13 | `content/08-memory.md`, warning box after the QGIS ownership table | Says `takeOwnership` is the **second** parameter of `QgsProject::addMapLayer`; in QGIS 3.44.16 and 4.4.0 it is the **third** (`addMapLayer(QgsMapLayer *mapLayer, bool addToLegend = true, bool takeOwnership = true)`, checked in `qgsproject.h`) | **Applied in the new edition** |
+| F-14 | `content/09-stl.md` line 15 | `std::vector<double>` is described as "a list of big numbers"; `double` is a decimal (floating-point) type | **Applied in the new edition:** "a list of decimal numbers" |
 
 **Note added in the second pass (F-05):** the author's decision DEC-04 (target both 3.44 LTR and 4.0) settles the policy question. The finding stays open for the manuscript: the chapters must still be revised to name both targets consistently.
 
@@ -178,6 +181,32 @@ generated by `tools/verify/make_en_examples.py`, which stops if anything other t
 built and run with the same script (`EXAMPLES=examples/en`) on both targets. Apart from the header line, the output is
 identical to the Georgian run (`reports/logs/2026-11-29-ch10-ch12-en-qgis-3.44.16.txt`, `…-en-qgis-4.4.0.txt`). Every
 printed listing in both languages was compared with its file: identical.
+
+### 6.7 New-edition Chapters 01–09 and 11, both languages (2026-11-29)
+
+Chapters 01–09 and 11 were moved to `manuscript/ka/chapters/` (with the changes listed in `content-status.md`) and translated
+into `manuscript/en/chapters/`. Script: `tools/verify/verify_chapters.py` — it extracts every labelled ```` ```cpp <file> ````
+block from the chapter files, builds it as C++20 (multi-file programs together, e.g. Ch. 03 `main.cpp` + `gis_utils.cpp`),
+runs it, and compares the output with the ```` ```output ```` block (memory addresses masked). With `--compare` it also checks
+that every English listing has the same code as the Georgian one once comments and string literals are removed. A negative
+test (one changed number in an English listing) was reported as both a comparison failure and an output mismatch.
+
+| Run | Georgian chapters | English chapters (+ comparison) |
+|---|---|---|
+| Host, GCC 13.3.0 | 23/23 OK | 23/23 OK |
+| QGIS 4.4 container, GCC 15.2.0 | 23/23 OK | 23/23 OK |
+
+The 23 items: 20 programs whose output matched the book, 2 programs without an output block in the book (Ch. 01 `main.cpp`,
+Ch. 03 multi-file `main.cpp`; built and run), and Ch. 04 `dangling.cpp` (no `main`; compiled, warning `-Wreturn-local-addr`
+as the chapter intends). Logs: `reports/logs/2026-11-29-ch01-09-host-gcc13.txt`, `…-container-gcc15.txt`.
+
+**Chapter 11 signatures.** Every signature in the chapter's table was compared with the installed headers of QGIS 3.44.16
+and 4.4.0 (`qgsfeature.h`, `qgsvectorlayer.h`, `qgsgeometry.h`, `qgsproject.h`): identical in both versions (apart from
+`FINAL`/`final` and SIP macros). The parameter of `mapLayersByName` is named `layerName` in both (the first edition wrote
+`name`; corrected). `QgsGeometry::buffer(double, int)` gains `QgsFeedback *feedback = nullptr` in 4.4; a small program calling
+`buffer(10.0, 8)` was built and run on both versions. `QgsAttributes` derives from `QVector<QVariant>` in both.
+
+Not covered: MSVC/Clang, macOS; the unlabelled C++ fragments (they use QGIS objects such as `iface` and are not complete programs).
 
 ## 7. What this report does not cover
 
