@@ -74,17 +74,17 @@ The existing book was left untouched as instructed. These items should be correc
 
 | ID | Location | Finding | Proposed action |
 |---|---|---|---|
-| F-01 | `examples/ch12-district-area/README.md` | All Georgian characters are stored as `?` (encoding loss; the committed file is already damaged, it is not a display problem) | Regenerate the README in UTF-8 |
-| F-02 | `content/12-project.md`, lines 205 and 209 | The run instructions mention `districts.geojson`, but the program reads `data/imereti_sample.gpkg` | Replace with the actual file and working directory |
-| F-03 | `content/12-project.md`, line 168 | Prose begins on the same line as the closing `:::` of the Flatpak warning box; the Qt6 sentence may be swallowed or mis-rendered | Put `:::` on its own line |
-| F-04 | `content/12-project.md`, lines 373–374 | Final exercise list numbers item 4 twice | Renumber 4–6 |
+| F-01 | `examples/ch12-district-area/README.md` | All Georgian characters are stored as `?` (encoding loss; the committed file is already damaged, it is not a display problem) | Regenerate the README in UTF-8 **Applied in the new edition (2026-11-29):** `examples/README.md` written in UTF-8. |
+| F-02 | `content/12-project.md`, lines 205 and 209 | The run instructions mention `districts.geojson`, but the program reads `data/imereti_sample.gpkg` | Replace with the actual file and working directory **Applied:** new-edition Ch. 12 names `data/imereti_sample.gpkg` and the working directory. |
+| F-03 | `content/12-project.md`, line 168 | Prose begins on the same line as the closing `:::` of the Flatpak warning box; the Qt6 sentence may be swallowed or mis-rendered | Put `:::` on its own line **Applied:** new-edition Ch. 12 closes the box on its own line. |
+| F-04 | `content/12-project.md`, lines 373–374 | Final exercise list numbers item 4 twice | Renumber 4–6 **Applied:** new-edition Ch. 12 exercises numbered 1–7. |
 | F-05 | `content/01-map.md` and `11-api-docs.md` vs. verification | Signatures stated as checked against 4.3.0-Master (Qt6), but the runnable example targets QGIS 3.x / Qt5 and was verified on 3.44.16 | Resolve via D-01 and state one baseline consistently |
 | F-06 | `build.mjs` | Chrome path hard-coded to `C:/Program Files/…`; fonts Sylfaen / Segoe UI / Cascadia Mono are Windows-only, so the PDF cannot be rebuilt identically on Linux | New pipeline (C-07, C-08, D-08) |
-| F-07 | `content/12-project.md`, plugin section | Text says the mandatory plugin parts come "from `qgisplugin.h`" and lists `QGISEXTERN` among them; in QGIS 3.44 `QGISEXTERN` is defined in `qgis.h` | Clarify the header in the new edition |
+| F-07 | `content/12-project.md`, plugin section | Text says the mandatory plugin parts come "from `qgisplugin.h`" and lists `QGISEXTERN` among them; in QGIS 3.44 `QGISEXTERN` is defined in `qgis.h` | Clarify the header in the new edition **Applied:** new-edition Ch. 12 says `QGISEXTERN` is defined in `qgis.h`; `mytool.cpp` includes it. |
 | F-08 | `tools/verify_examples.py` | Covers only chapters 02–09; chapters 01, 03 (multi-file), 10 and 12 are checked manually | Extend the script (Qt/QGIS-aware) for the new edition |
 | F-09 | repository root | `examples/ch12-district-area/build/` is untracked and not in `.gitignore`; no `LICENSE` file | Add `build/` to `.gitignore`; add license after A-06 |
-| F-10 | `content/12-project.md` line 168, `../examples/ch12-district-area/CMakeLists.txt` comment | Both tell the reader that QGIS 4 needs only replacing `Qt5` with `Qt6`. With QGIS 4.4 that is not enough: the QGIS headers also require C++20 (§6.4) | State both changes (Qt 6 and C++20, DEC-09) in the one-file template chosen in DEC-11 |
-| F-11 | `content/01-map.md` line 15; `tools/verify_examples.py` (`-std=c++17`, `/std:c++17`); `examples/ch12-district-area/CMakeLists.txt` (`CMAKE_CXX_STANDARD 17`) | All state or use C++17. The book now uses C++20 (DEC-09) | Change to C++20 when the chapters and tools are migrated |
+| F-10 | `content/12-project.md` line 168, `../examples/ch12-district-area/CMakeLists.txt` comment | Both tell the reader that QGIS 4 needs only replacing `Qt5` with `Qt6`. With QGIS 4.4 that is not enough: the QGIS headers also require C++20 (§6.4) | State both changes (Qt 6 and C++20, DEC-09) in the one-file template chosen in DEC-11 **Applied:** new-edition Ch. 12 states both changes (Qt 6, C++20) and uses the DEC-11 file. |
+| F-11 | `content/01-map.md` line 15; `tools/verify_examples.py` (`-std=c++17`, `/std:c++17`); `examples/ch12-district-area/CMakeLists.txt` (`CMAKE_CXX_STANDARD 17`) | All state or use C++17. The book now uses C++20 (DEC-09) | Change to C++20 when the chapters and tools are migrated **Partly applied:** Ch. 10 and 12 of the new edition use C++20; `content/01-map.md` (Ch. 1 not yet migrated) and `tools/verify_examples.py` still say C++17. |
 
 **Note added in the second pass (F-05):** the author's decision DEC-04 (target both 3.44 LTR and 4.0) settles the policy question. The finding stays open for the manuscript: the chapters must still be revised to name both targets consistently.
 
@@ -107,15 +107,18 @@ The existing book was left untouched as instructed. These items should be correc
 |---|---|---|---|
 | 23 C++17-only examples (Ch. 01–09) | — (version-independent) | — | VERIFIED (GCC 13.3.0, Linux). Ch. 02–09 also pass with C++20 (§6.4) |
 | EX-10-01, EX-10-02 (Qt Core) | Built and run, output = book (Qt 5.15.13) | Built and run, output = book (Qt 6.10.2) | VERIFIED |
+| EX-10-03 `nullcheck.cpp` (new, DEC-12) | Built and run (§6.6) | Built and run (§6.6); `QVariant(QDateTime()).isNull()` differs from Qt 5, as the chapter states | VERIFIED |
 | EX-12-01 (stand-alone `qgis_core` program) | Built and run, output = book (3.44.16, C++17 and C++20) | Built and run, output = book (4.4.0), **C++20 only** | VERIFIED (same `main.cpp`) |
-| EX-12-02 (CMake, as printed) | Built (CMake 3.28.3) | Cannot be used (Qt5 and C++17 hard-coded) | VERSION-SPECIFIC (Qt 5); to be replaced by one `QT_MAJOR` file (DEC-11) with C++20 (DEC-09) |
-| EX-12-03 … 05 (plugin), EX-12-06 (QGIS build) | Not built | Not built | NOT VERIFIED |
+| EX-12-02 (first-edition CMake, as printed) | Built (CMake 3.28.3) | Cannot be used (Qt5 and C++17 hard-coded) | Replaced in the new edition by the DEC-11 file (next row) |
+| EX-12-02 (new edition, one file, `QT_MAJOR`) | Built (§6.6) | Built (§6.6) | VERIFIED |
+| EX-12-03 … 05 (out-of-tree plugin, DEC-13) | Built, loaded in QGIS 3.44.16, action run (§6.6) | Built, loaded in QGIS 4.4.0, action run (§6.6) | VERIFIED |
+| EX-12-06 (QGIS build, overview) | Not built | Not built | NOT VERIFIED |
 
 ### 6.3 What remains to be tested
 
 1. The author decided the Qt 6 target is the 4.x series (DEC-10). Only **4.4.0** was tested. The final run must use the 4.x release that is current when the manuscript is frozen (D-04).
-2. The CMake template (DEC-11: one file, `QT_MAJOR` switch, C++20) once it is written into Chapter 12. A candidate is already tested on both targets (§6.4).
-3. The out-of-tree plugin skeleton (DEC-13) on both targets, once it is written.
+2. ~~The CMake template (DEC-11)~~ done 2026-11-29 (§6.6).
+3. ~~The out-of-tree plugin (DEC-13)~~ done 2026-11-29 (§6.6). Not done: clicking the GUI steps by hand (the profile settings were pre-written).
 4. API signatures in the chapters against both `api.qgis.org/api/3.44/` and the 4.x documentation (D-04).
 5. Chapter 01, Chapter 03 (multi-file) and Chapter 04 extra examples under C++20 (not run; they were only run under C++17 on the host).
 
@@ -147,6 +150,28 @@ After DEC-09, the examples that had been checked only with C++17 were compiled w
 | EX-10-01 `variant.cpp`, EX-10-02 `attrs.cpp` | identical, 0 warnings | identical, 0 warnings |
 
 Together with §6.4, **every example of Chapters 01–10 and the Chapter 12 program now builds as C++20 on both targets, with output identical to the book.** The plugin skeleton and the QGIS source build remain unverified.
+
+### 6.6 New-edition Chapters 10 and 12 on both targets (2026-11-29)
+
+The chapters were rewritten in `manuscript/ka/chapters/` (DEC-11 … DEC-13). Their code lives in `examples/`; every printed listing
+was compared with the file (identical). Script: `tools/verify/run.sh <5|6> <data dir>` (host and container). Full output:
+`reports/logs/2026-11-29-ch10-ch12-qgis-3.44.16.txt` and `reports/logs/2026-11-29-ch10-ch12-qgis-4.4.0.txt`.
+
+| Item | QGIS 3.44.16 / Qt 5.15.13 / GCC 13.3.0 / CMake 3.28.3 (Linux Mint 22.3) | QGIS 4.4.0 / Qt 6.10.2 / GCC 15.2.0 / CMake 4.2.3 (Ubuntu 26.04.1 container) |
+|---|---|---|
+| `ch10/variant.cpp`, `attrs.cpp` (C++20) | Output = book, 0 warnings | Output = book, 0 warnings |
+| `ch10/nullcheck.cpp` (new) | `QVariant(QDateTime())`: `isNull()` true, `QgsVariantUtils::isNull()` true; 0 warnings | `isNull()` **false**, `QgsVariantUtils::isNull()` true; 3 warnings, all from QGIS header `qgsvariantutils.h` (`QVariant::Type` deprecated) |
+| `ch12-district-area` with the new `CMakeLists.txt` | Built (default `QT_MAJOR=5`), 0 warnings; output = book | Built (`-DQT_MAJOR=6`), 4 warnings, all from QGIS headers; output = book |
+| Wrong `QT_MAJOR` | `-DQT_MAJOR=6` stops: `This QGIS (34416) uses Qt 5: run cmake with -DQT_MAJOR=5` | `-DQT_MAJOR=5` stops: `This QGIS (40400) uses Qt 6: run cmake with -DQT_MAJOR=6` |
+| `ch12-plugin` build | `libplugin_mytool.so`, 0 warnings | `libplugin_mytool.so`, 4 warnings, all from QGIS headers |
+| Plugin library check (`tools/verify/plugin_check.cpp`: `dlopen`, the 8 entry points, `classFactory(nullptr)` + `unload`) | All 8 found; name/description/category/version/type as in the code; OK | Same |
+| Plugin inside QGIS (`qgis --profiles-path … --code tools/verify/plugin_load_test.py`, offscreen) | Fresh profile with `plugins/searchPathsForPlugins` = build folder and `Plugins/libplugin_mytool=true`: menu **Plugins › My Tools › Feature Counter** present; action on `municipalities` → message `Features: 12` | Same result. QGIS 4.4 refuses to start without `DISPLAY`/`WAYLAND_DISPLAY` even with `QT_QPA_PLATFORM=offscreen`; the script sets `DISPLAY=:99` |
+
+How the plugin settings were found: the key `plugins/searchPathsForPlugins` appears in `libqgis_app` of both versions; the
+**Plugin Paths**, **Manage and Install Plugins** and **Installed** labels the chapter names appear in both libraries. The
+**Settings › Options › System** location of the Plugin Paths field was not opened in the GUI.
+
+Not covered: clicking the GUI steps by hand; other 4.x releases; Windows/macOS; the QGIS source build (EX-12-06).
 
 ## 7. What this report does not cover
 
