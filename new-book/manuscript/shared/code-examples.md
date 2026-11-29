@@ -24,6 +24,8 @@ New-edition Chapters 10 and 12 (manuscript/ka/chapters/, code in ../../examples/
 with ../../tools/verify/run.sh; logs in ../../reports/logs/. These rows (EX-10-01 … EX-12-05) now refer to the new-edition files.
 The English edition prints the same code with translated comments (../../examples/en/); those copies were built and run too,
 with identical results.
+Chapters 01-09 (EX-01-01 … EX-09-02): taken from the new-edition chapter files (manuscript/ka|en/chapters/) and built and run
+as C++20 from both languages with ../../tools/verify/verify_chapters.py on GCC 13.3.0 and 15.2.0, 2026-11-29: 23/23 OK.
 -->
 
 | ID | Example / მაგალითი | Topic / თემა | Ch. | Source file | Dependencies | Target | 3.44 / Qt 5 | 4.x / Qt 6 | Status |
