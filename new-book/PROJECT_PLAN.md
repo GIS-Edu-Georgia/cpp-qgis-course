@@ -92,10 +92,20 @@ the question goes to `reports/author-input-required.md` (section D, with a recom
 Compile standard: **C++20** for all code (DEC-09; QGIS 4.4 headers require it). Decided 2026-11-29: one CMake file with a `QT_MAJOR` switch (DEC-11), a `QgsVariantUtils::isNull()` box in Chapter 10 (DEC-12),
 and an out-of-tree plugin in Chapter 12 (DEC-13). These are applied when Chapters 10 and 12 are revised (M3).
 
-## 5. Build (to be implemented)
+## 5. Build
 
 The existing book is built by `../build.mjs` (markdown-it → HTML → headless Chrome via playwright-core → PDF,
-post-processed with pypdf). The new edition has **no build pipeline yet**. Planned:
+post-processed with pypdf); it is left unchanged.
+
+**Draft build (2026-11-30, at the author's request):** `tools/build/` — a separate Node script for the new edition
+(`cd tools/build && npm install && node build.mjs [ka] [en]`). It resolves `{{meta.*}}` (null values become visible
+`[AUTHOR INPUT: …]` marks; a null subtitle line is dropped) and `<!-- include: … -->` markers (shared files are demoted one
+heading level), renders front matter, chapters 01–12 and back matter to HTML, and prints an A4 PDF per language with headless
+Chromium (Playwright's build in `~/.cache/ms-playwright`, or `CHROME=…`). The table of contents gets page numbers from a first
+pass (`pdftotext`). Fonts: Noto Serif / Noto Sans (+ Georgian), DejaVu Sans Mono. Output: `dist/<lang>/book-draft.pdf`
+(not committed). Every page header says "working draft · not for print".
+
+Not yet in the draft build: cover, PDF bookmarks and clickable contents, website, print PDF. Full plan:
 
 1. Resolve `{{meta.*}}` placeholders from `metadata.yml`.
 2. Resolve `<!-- include: … -->` markers.
@@ -111,7 +121,7 @@ post-processed with pypdf). The new edition has **no build pipeline yet**. Plann
 | M2 | Author answers blocking items in `author-input-required.md` (A, B, E) | **Partly done** — title, author, edition, targets, formats answered (2026-11-28) |
 | M2a | QGIS 4 / Qt 6 build environment set up (D-12) | **Done** — `tools/qgis4-dev/Dockerfile` (QGIS 4.4.0, Qt 6.10.2), 2026-11-28 |
 | M3 | Body chapters migrated / revised for the new edition (KA), then translated (EN) | **Draft done** — all 12 chapters revised (KA) and translated (EN), 2026-11-29; code of every chapter verified (Ch. 01–09: GCC 13.3/15.2, C++20; Ch. 10, 12: QGIS 3.44.16 and 4.4.0). Waiting for author review; final chapter list C-04 |
-| M4 | Build pipeline for bilingual A4 PDF + website | Not started |
+| M4 | Build pipeline for bilingual A4 PDF + website | **Partly done** — draft A4 PDF for KA and EN (`tools/build/`, 2026-11-30); bookmarks, cover, website and the final pipeline decision (C-07) remain |
 | M5 | Indexes regenerated with page numbers from final layout | Blocked by M3, M4 |
 | M6 | Print edition: trim size, cover, ISBN, QR code | Blocked by M2 |
 | M7 | Final technical verification on **both** targets (QGIS 3.44 LTR and QGIS 4.x) | Blocked by M3 (D-11, D-12 answered) |
