@@ -1,0 +1,87 @@
+/* Draft A4 layout for the new edition (DEC-05). Based on the first edition's src/book.css,
+   with Linux fonts: Noto Serif/Sans (Latin) and Noto Serif/Sans Georgian, DejaVu Sans Mono. */
+@page{size:A4;margin:22mm 20mm 20mm 20mm}
+*{box-sizing:border-box}
+html{font-family:"Noto Serif","Noto Serif Georgian",serif;font-size:10.5pt;line-height:1.55;color:#1a1a1a}
+body{margin:0}
+h1,h2,h3,h4{font-family:"Noto Sans","Noto Sans Georgian",sans-serif;line-height:1.25}
+p{margin:.55em 0;text-align:justify;hyphens:auto;orphans:3;widows:3}
+li{margin:.2em 0}
+a{color:inherit;text-decoration:none}
+code{font-family:"DejaVu Sans Mono","Noto Sans Georgian",monospace;font-size:.84em;background:#eef2f0;padding:0 .25em;border-radius:2px}
+mark.ph{background:#fde9c8;color:#6b3a00;padding:0 .2em;border-radius:2px;font-size:.92em}
+.pm{display:block;font-size:1px;line-height:1px;height:1px;color:#fff}
+
+/* front and back matter: every level-1 heading starts a page */
+section.fm,section.bm{break-before:page;position:relative}
+section.fm h1,section.bm h1{font-size:20pt;color:#0f3d36;border-bottom:2px solid #c9822b;padding-bottom:2mm;margin:0 0 5mm}
+section.fm h2,section.bm h2{font-size:13pt;color:#0f3d36;margin:7mm 0 2mm;break-after:avoid}
+section.fm h3,section.bm h3{font-size:11pt;color:#0f6b5c;margin:5mm 0 1.5mm;break-after:avoid}
+section.page-half-title{display:flex;align-items:center;justify-content:center;height:240mm;text-align:center}
+section.page-half-title h1{border:0;font-size:24pt}
+section.page-title{text-align:center;padding-top:55mm}
+section.page-title h1{border:0;font-size:28pt;margin-bottom:14mm}
+section.page-title h2{font-weight:400;font-style:italic}
+section.page-title p{text-align:center;font-size:12pt}
+section.page-copyright{font-size:9pt}
+section.page-copyright h1{font-size:14pt}
+
+/* table of contents */
+.toc{break-before:page;position:relative}
+.toc h1{font-size:22pt;border-bottom:2px solid #c9822b;padding-bottom:3mm;color:#0f3d36}
+.toc ol{list-style:none;padding:0;margin:0}
+.toc li{display:flex;gap:3mm;margin:1.6mm 0;font-family:"Noto Sans","Noto Sans Georgian",sans-serif;break-inside:avoid}
+.toc li.ch{font-weight:700;font-size:11pt;margin-top:2.6mm}
+.toc li.fm,.toc li.bm{font-size:10pt;color:#333}
+.toc .tn{color:#c9822b;width:9mm;flex:none}.toc .tt{flex:1}.toc .tp{color:#555;flex:none}
+
+/* chapters */
+.chapter{break-before:page;position:relative}
+.opener{padding-top:14mm;padding-bottom:7mm;border-bottom:1px solid #ccc;margin-bottom:7mm}
+.cno{font:700 8pt "Noto Sans","Noto Sans Georgian",sans-serif;letter-spacing:.2em;color:#0f6b5c;text-transform:uppercase}
+.bignum{font:800 64pt "Noto Sans",sans-serif;color:#c9822b;line-height:1;margin:2mm 0}
+.opener h1{font-size:24pt;margin:0;color:#0f3d36}
+.opener .alt{font-style:italic;color:#555;margin:1mm 0 4mm}
+.opener .topics{color:#444;text-align:left;font-size:9.5pt}
+.sec h2{font-size:14pt;margin:8mm 0 3mm;color:#0f3d36;border-bottom:1px solid #c9822b;padding-bottom:1mm;break-after:avoid}
+.sec h2 span{color:#c9822b;margin-right:2mm}
+.sec h3{font-size:11.5pt;margin:5mm 0 1.5mm;color:#0f6b5c;break-after:avoid}
+
+/* code */
+figure.code{margin:3mm 0;border:1px solid #bfc9c5;border-radius:3px;break-inside:avoid;background:#f5f8f6}
+figure.code figcaption{display:flex;gap:3mm;font:600 7pt "Noto Sans","Noto Sans Georgian",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:1mm 3mm;background:#dfe8e4;color:#27403a}
+figure.code figcaption em{text-transform:none;font-style:normal;font-family:"DejaVu Sans Mono",monospace;color:#7a5410}
+figure.code pre{margin:0;padding:2mm 3mm;white-space:pre-wrap;word-break:break-word;font-size:8pt;line-height:1.45}
+figure.code code{background:none;padding:0;font-size:1em;line-height:inherit}
+figure.out{background:#fff;border-style:dashed}
+figure.out figcaption{background:#eee}
+.hljs-keyword,.hljs-built_in,.hljs-type{color:#0b5aa8;font-weight:600}
+.hljs-string{color:#8a4b00}
+.hljs-number,.hljs-literal{color:#a3262a}
+.hljs-comment{color:#6a7d76;font-style:italic}
+.hljs-title,.hljs-function{color:#1b6b2e}
+.hljs-meta,.hljs-meta .hljs-keyword{color:#7a2d96}
+
+/* callout boxes: readable in greyscale (label + rule) */
+.box{break-inside:avoid;border:1px solid #bbb;border-left:3mm solid #0f6b5c;padding:2mm 4mm;margin:4mm 0;background:#fafaf7;border-radius:2px}
+.box-title{font:700 7.5pt "Noto Sans","Noto Sans Georgian",sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1mm;color:#0f3d36}
+.box-title code{text-transform:none;letter-spacing:0;font-size:1em}
+.box-body>:first-child{margin-top:0}.box-body>:last-child{margin-bottom:0}
+.box.analogy{border-left-color:#c9822b}
+.box.warn{border-left-color:#b3412b;border-left-style:double}
+.box.tip{border-left-color:#2b5fa8}
+.box.exercise{border-left-color:#2f7d4f;background:#f3f8f4}
+.box.speaker{display:none}
+.box.compare{border:0;padding:0;background:none}
+.box.compare .box-body{display:grid;grid-template-columns:1fr 1fr;gap:3mm;align-items:start}
+.box.compare figure.code{margin:0}
+
+table{border-collapse:collapse;width:100%;margin:3mm 0;font-size:9pt}
+tr{break-inside:avoid}
+th,td{border:1px solid #b5beba;padding:1mm 2mm;text-align:left;vertical-align:top}
+th{background:#e3ece8;font-family:"Noto Sans","Noto Sans Georgian",sans-serif}
+th:empty{display:none}
+table.wide{font-size:6.6pt;line-height:1.35}
+table.wide th,table.wide td{padding:.6mm 1mm;word-break:break-word}
+table.wide code{font-size:.95em}
+table.wide td:first-child,table.wide td:nth-child(4){white-space:nowrap}

@@ -77,6 +77,7 @@ File paths are relative to `new-book/`. "KA/EN" rows share one status when both 
 | `publishing/metadata.yml` | NEEDS AUTHOR INPUT | Title, author, edition, planned year, targets, formats filled in. Still `null`: subtitle, final year, copyright owner, place, publisher, ISBN, license, contact, print company, final URL |
 | `publishing/compatibility-policy.md` | DRAFT | New. Mandatory policy (DEC-04). Section 5 grows as chapters are revised |
 | `reports/decisions.md` | DRAFT | New. Log of author decisions |
+| `tools/build/` (draft PDF build) | DRAFT | New 2026-11-30. A4 PDF per language with placeholders visible; KA 104 pages, EN 106 pages. Missing: cover, bookmarks, website (C-07) |
 | `tools/qgis4-dev/Dockerfile` | DRAFT | New. QGIS 4.4 / Qt 6 C++ build environment; built and used 2026-11-28 |
 | `publishing/print-specifications.md` | DRAFT | A4 confirmed (DEC-05); 8 × 10 in working proposal (DEC-06); final only after provider data (E-04) |
 | `publishing/editorial-guidelines.md` | DRAFT | Register (C-01), terminology (C-02), spelling (C-03) |
